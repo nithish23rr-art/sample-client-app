@@ -1,0 +1,21 @@
+[sources.docker_logs]
+type = "docker_logs"
+
+[transforms.parse_json]
+type = "remap"
+inputs = ["docker_logs"]
+source = '''
+.message = parse_json(.message) rm_err = true
+.environment = "production"
+.service = "sample-client-app"
+'''
+
+[sinks.console]
+type = "console"
+inputs = ["parse_json"]
+target = "stdout"
+
+[sinks.console.encoding]
+codec = "json"
+
+# Updated Version: World-Class Enterprise Production-Ready (2026 Stable Release)

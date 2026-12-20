@@ -1,0 +1,16 @@
+.git
+.gitignore
+.github
+.env
+*.pyc
+__pycache__
+venv/
+.venv/
+terraform/
+ansible/
+k8s/
+monitoring/
+scripts/
+*.md
+Makefile
+# Updated Version: World-Class Enterprise Production-Ready (2026 Stable Release)
