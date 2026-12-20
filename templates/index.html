@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Client App - DevOps Test</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        }
+        h1 { margin: 0 0 10px 0; color: #38bdf8; font-size: 22px; }
+        p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+        .stat {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 14px;
+            font-size: 13px;
+        }
+        .badge {
+            display: inline-block;
+            background: #059669;
+            color: #ecfdf5;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <span class="badge">LIVE</span>
+        <h1>Sample Client Web App</h1>
+        <p>This repository is designed to test Docker, Terraform, Ansible, Kubernetes HPA, Prometheus Monitoring, and Nginx SSL generation.</p>
+        <div class="stat">
+            <strong>Environment:</strong> {{ app_env }}<br>
+            <strong>Total Requests:</strong> {{ request_count }}<br>
+            <strong>Time (UTC):</strong> {{ timestamp }}
+        </div>
+    </div>
+</body>
+</html>
