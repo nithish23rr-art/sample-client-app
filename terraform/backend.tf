@@ -2,10 +2,10 @@ terraform {
   required_version = ">= 1.7.0"
 
   backend "s3" {
-    bucket         = "sample-client-app-tf-state-bucket"
+    bucket         = "sample-client-app-tf-state-nithishmk2026harish"
     key            = "production/terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "sample-client-app-tf-locks"
+    region         = "ap-south-1"
+    use_lockfile   = true
     encrypt        = true
   }
 }
