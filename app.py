@@ -15,6 +15,7 @@ app = Flask(__name__)
 # Mock request counter for monitoring/Prometheus testing
 REQUEST_COUNT = 0
 
+
 @app.route("/")
 def home():
     global REQUEST_COUNT
@@ -27,10 +28,12 @@ def home():
         timestamp=datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
     )
 
+
 @app.route("/health")
 def health():
     """Used by Docker HEALTHCHECK, Kubernetes Liveness/Readiness probes & Nginx"""
     return jsonify({"status": "healthy", "service": "sample-client-app"}), 200
+
 
 @app.route("/metrics")
 def metrics():
@@ -40,6 +43,7 @@ def metrics():
 app_requests_total {REQUEST_COUNT}
 """
     return body, 200, {"Content-Type": "text/plain; version=0.0.4"}
+
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))

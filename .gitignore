@@ -1,2 +1,29 @@
-.env
+# private key & secrets
+*.pem
 server.pem
+.env
+
+# terraform local files & sensitive state
+**/.terraform/*
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# python / os / Editor junk
+__pycache__/
+*.py[cod]
+.venv
+venv/
+.DS_Store
+.env.*
+*.p12
+thumbs.db
+
+
