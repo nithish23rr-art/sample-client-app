@@ -6,7 +6,7 @@ metadata:
   labels:
     app: sample-client-app
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: sample-client-app

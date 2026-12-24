@@ -12,7 +12,7 @@ variable "environment" {
 
 variable "instance_type" {
   type        = string
-  default     = "t3.micro"
+  default     = "m7i-flex.large"
   description = "EC2 Instance type"
 }
 

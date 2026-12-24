@@ -3,26 +3,38 @@
 ## Target Infrastructure
 - **Cloud Platform:** AWS EC2 (Debian 12 / Ubuntu 24.04 LTS)
 - **Domain Name:** `app.example.com`
+-**(Replace with client's actual domain)**
 - **Architecture:** Zero-Trust Containerized Stack with Nginx SSL Termination & Automated Monitoring
 
 ---
 
 ## 1. Prerequisites & Initial Machine Setup
-1. Provision EC2 instance using Terraform:
+1. run locally
+```bash
+   export AWS_PROFILE=Client1
+   aws sts get-caller-indetity
+
+2. Provision EC2 instance using Terraform:
    ```bash
    cd terraform
    terraform init
-   terraform apply -auto-approve
+   terraform apply 
+   terraform plan
+   cd ..
    ```
-2. Run Ansible playbook to prepare the node:
+3. Run Ansible playbook to prepare the node:
    ```bash
    cd ansible
    ansible-playbook -i inventory.ini playbook.yml
    ```
 
 ---
+## 2. run on EC2
+1. ssh -i ~/deployer-key.pem ubuntu@15.207.46.69 
+2. cd /opt/sampel-client-app
+nano .env
 
-## 2. Environment Configuration
+## 3. Environment Configuration
 Create `/opt/sample-client-app/.env` on the EC2 instance using template:
 ```bash
 cp .env.example .env

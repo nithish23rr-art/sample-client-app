@@ -9,9 +9,9 @@
 | Symptom | Probable Cause | Immediate Action |
 |---|---|---|
 | HTTP 502 / 504 Gateway Timeout | App container down or unresponsive | `docker compose logs --tail=100 app` |
-| HTTP 500 Internal Error | DB connection or unhandled exception | Check app & Postgres logs |
-| SSL Certificate Expired | Certbot auto-renew failure | `sudo certbot renew --force-renewal` |
-| Disk Usage High | Unrotated Docker/Database logs | `./scripts/backup.sh && docker system prune -af` |
+| HTTP 500 Internal Error | DB connection or unhandled exception | `docer compose logs --tail=100 app posthres`|
+| SSL Certificate Expired | Certbot auto-renew failure | `sudo certbot renew --force-renewal && docker compose exec nginx -s relod` |
+| Disk Usage High | Unrotated Docker/Database logs | `./scripts/backup.sh && docker system prune -f` |
 
 ---
 
@@ -54,5 +54,8 @@ If the deployment state is corrupt:
 ```bash
 ./scripts/rollback.sh
 ```
+## 5.must check
+1. docker compose ps
+2. curl -f https://app.example.com/health
 
 <!-- Updated Version: World-Class Enterprise Production-Ready (2026 Stable Release) -->
