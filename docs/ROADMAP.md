@@ -45,9 +45,8 @@ Test on a fresh staging VM before touching production.
    aws sts get-caller-identity
    cd terraform && terraform init
    terraform plan && terraform apply
-cd..
+   cd..
 ```
-*
 ## Step 7: Server Hardening & Setup (Ansible)
 Update server IP in ansible/inventory.ini, then run the hardening playbook.
 ```bash
