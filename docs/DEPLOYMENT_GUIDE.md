@@ -21,7 +21,7 @@
      terraform init
      terraform apply 
      terraform plan
-   cd ..
+     cd ..
    ```
 3. Run Ansible playbook to prepare the node:
    ```bash
