@@ -13,13 +13,14 @@
 ```bash
    export AWS_PROFILE=Client1
    aws sts get-caller-indetity
+```   
 
 2. Provision EC2 instance using Terraform:
    ```bash
-   cd terraform
-   terraform init
-   terraform apply 
-   terraform plan
+     cd terraform
+     terraform init
+     terraform apply 
+     terraform plan
    cd ..
    ```
 3. Run Ansible playbook to prepare the node:
